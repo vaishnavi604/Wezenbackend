@@ -2,6 +2,7 @@ package com.telecom.Wezen.controller;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +17,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.telecom.Wezen.dto.TicketCreateRequest;
 import com.telecom.Wezen.dto.TicketRespone;
+import com.telecom.Wezen.entity.ComplaintTicket;
+import com.telecom.Wezen.repositories.ComplaintTicketRepository;
 import com.telecom.Wezen.service.ComplaintTicketService;
 
 @RestController
@@ -24,6 +27,8 @@ public class ComplaintTicketController {
 
     @Autowired
     private ComplaintTicketService complaintTicketService;
+    @Autowired
+    private ComplaintTicketRepository complaintTicketRepository;
 
     // ✅ Create a new complaint (using DTO)
     @PostMapping("/addComplaint")
@@ -42,7 +47,15 @@ public class ComplaintTicketController {
     @GetMapping("/getComplaint/{id}")
     public ResponseEntity<TicketRespone> getComplaintById(@PathVariable UUID id) {
         return ResponseEntity.ok(complaintTicketService.getComplaintById(id));
+        
     }
+    
+    @GetMapping("/getComplaintsByUser/{userId}")
+    public ResponseEntity<List<TicketRespone>> getComplaintsByUserId(@PathVariable Long userId) {
+        return ResponseEntity.ok(complaintTicketService.getComplaintsByUserId(userId));
+    }
+
+    
 
     // ✅ Update complaint
     @PutMapping("/updateComplaint/{id}")
@@ -50,7 +63,8 @@ public class ComplaintTicketController {
             @PathVariable UUID id,
             @RequestBody TicketCreateRequest request
     ) {
-        return ResponseEntity.ok(complaintTicketService.updateComplaint(id, request));
+    	 TicketRespone response = complaintTicketService.updateComplaint(id, request);
+    	    return ResponseEntity.ok(response);
     }
 
     // ✅ Delete complaint

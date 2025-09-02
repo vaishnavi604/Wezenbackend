@@ -11,5 +11,6 @@ import com.telecom.Wezen.enums.TicketStatus;
 
 public interface ComplaintTicketRepository  extends JpaRepository<ComplaintTicket,UUID>{
 	List<ComplaintTicket> findByStatusAndDueAtBefore(TicketStatus status, Instant now);
+	List<ComplaintTicket> findByUser_Id(Long userId);
 
 }

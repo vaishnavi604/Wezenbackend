@@ -1,6 +1,7 @@
 package com.telecom.Wezen.dto;
 
 import com.telecom.Wezen.enums.Priority;
+import com.telecom.Wezen.enums.TicketStatus;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -11,6 +12,7 @@ public class TicketCreateRequest {
 	  @NotNull private String category;
 	  @NotNull private String subject;
 	  @NotNull private String description;
+	  private TicketStatus status; 
 	  @NotNull private Priority priority;
 	  
 	  public TicketCreateRequest() { }
@@ -21,6 +23,14 @@ public class TicketCreateRequest {
 
 	  public void setUserId(Long userId) {
 		  this.userId = userId;
+	  }
+
+	  public TicketStatus getStatus() {
+		return status;
+	}
+
+	  public void setStatus(TicketStatus status) {
+		  this.status = status;
 	  }
 
 	  public String getCategory() {
@@ -58,8 +68,10 @@ public class TicketCreateRequest {
 	  @Override
 	  public String toString() {
 		return "TicketCreateRequest [userId=" + userId + ", category=" + category + ", subject=" + subject
-				+ ", description=" + description + ", priority=" + priority + "]";
+				+ ", description=" + description + ", status=" + status + ", priority=" + priority + "]";
 	  }
+
+	 
 	  
 	  
 

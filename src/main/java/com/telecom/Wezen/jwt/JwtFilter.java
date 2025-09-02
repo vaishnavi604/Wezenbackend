@@ -32,7 +32,8 @@ public class JwtFilter extends OncePerRequestFilter {
             new AntPathRequestMatcher("/error"),
             new AntPathRequestMatcher("/api/plans/**"),
             new AntPathRequestMatcher("/api/recharges/**"),
-            new AntPathRequestMatcher("/api/users/**")
+            new AntPathRequestMatcher("/api/users/**"),
+            new AntPathRequestMatcher("/api/complaints/**")
     );
 
     public JwtFilter(JwtUtil jwtUtil) {

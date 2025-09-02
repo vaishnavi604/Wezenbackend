@@ -39,7 +39,7 @@ public class SecurityConfig {
 
                 // Authorization rules
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**", "/api/auth/login","/api/plans/**","/api/recharges/**","/api/users/**","/error").permitAll()  // 🔓 Public endpoints
+                        .requestMatchers("/api/auth/**", "/api/auth/login","/api/plans/**","/api/recharges/**","/api/users/**","/api/complaints/**","/error").permitAll()  // 🔓 Public endpoints
                         .requestMatchers("/admin/**").hasRole("ADMIN")          // 👮 ADMIN only
                         // 👥 Admin or User
                         .anyRequest().authenticated()                           // 🔒 everything else

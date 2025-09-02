@@ -24,8 +24,8 @@ public class ComplaintTicketService {
 
     @Autowired
     private ComplaintTicketRepository complaintTicketRepository;
+
     private static final Logger logger = LoggerFactory.getLogger(ComplaintTicketService.class);
-    
 
     @Autowired
     private UserRepository userRepository;
@@ -67,6 +67,15 @@ public class ComplaintTicketService {
                 .orElse(null);
     }
 
+    public List<TicketRespone> getComplaintsByUserId(Long userId) {
+        List<ComplaintTicket> complaints = complaintTicketRepository.findByUser_Id(userId);
+
+        // map each ComplaintTicket → TicketRespone using the constructor in your DTO
+        return complaints.stream()
+                .map(TicketRespone::new)
+                .collect(Collectors.toList());
+    }
+
     // ✅ Update complaint
     public TicketRespone updateComplaint(UUID id, TicketCreateRequest request) {
         ComplaintTicket existing = complaintTicketRepository.findById(id).orElse(null);
@@ -77,6 +86,7 @@ public class ComplaintTicketService {
         existing.setUser(user);
         existing.setCategory(request.getCategory());
         existing.setSubject(request.getSubject());
+        existing.setStatus(request.getStatus());
         existing.setDescription(request.getDescription());
         existing.setPriority(request.getPriority());
         existing.setUpdatedAt(Instant.now());
@@ -93,8 +103,8 @@ public class ComplaintTicketService {
     // ✅ Helper mapper
     private TicketRespone mapToResponse(ComplaintTicket ticket) {
         TicketRespone response = new TicketRespone();
-        response.setId(ticket.getId());
-        response.setId(ticket.getUser() != null ? ticket.getUser().getId() : null);
+        response.setId(ticket.getId());  // Ticket ID (UUID)
+        response.setUserId(ticket.getUser() != null ? ticket.getUser().getId() : null);  // User ID (Long)
         response.setCategory(ticket.getCategory());
         response.setSubject(ticket.getSubject());
         response.setDescription(ticket.getDescription());
@@ -108,12 +118,13 @@ public class ComplaintTicketService {
         response.setUpdatedAt(ticket.getUpdatedAt());
         return response;
     }
+
     @Scheduled(fixedRate = 300000)  // runs every 5 minutes (300,000 ms)
     public void checkSlaBreaches() {
         Instant now = Instant.now();
-        
+
         List<ComplaintTicket> overdueTickets = complaintTicketRepository
-       .findByStatusAndDueAtBefore(TicketStatus.OPEN, now);
+                .findByStatusAndDueAtBefore(TicketStatus.OPEN, now);
 
         for (ComplaintTicket ticket : overdueTickets) {
             if (!ticket.isEscalated()) {
@@ -121,11 +132,10 @@ public class ComplaintTicketService {
                 ticket.setAssignee("senior-support@telecom.com"); // example escalation
                 complaintTicketRepository.save(ticket);
 
-                logger.info("Escalated ticket ID {} as SLA breached at {}", 
-                            ticket.getId(), now);
+                logger.info("Escalated ticket ID {} as SLA breached at {}",
+                        ticket.getId(), now);
             }
         }
     }
 
-    
 }

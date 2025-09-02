@@ -3,10 +3,10 @@ package com.telecom.Wezen.dto;
 import java.time.Instant;
 import java.util.UUID;
 
+import com.telecom.Wezen.entity.ComplaintTicket;
 import com.telecom.Wezen.enums.Priority;
 import com.telecom.Wezen.enums.TicketStatus;
 
-import lombok.Builder;
 import lombok.Data;
 
 @Data 
@@ -117,5 +117,21 @@ public class TicketRespone {
 		// TODO Auto-generated method stub
 		
 	  }
+	  public TicketRespone(ComplaintTicket complaint) {
+		    this.id = complaint.getId();
+		    this.userId = complaint.getUser() != null ? complaint.getUser().getId() : null; // map user id
+		    this.category = complaint.getCategory();
+		    this.subject = complaint.getSubject();
+		    this.description = complaint.getDescription();
+		    this.status = complaint.getStatus();
+		    this.priority = complaint.getPriority();
+		    this.slaMinutes = complaint.getSlaMinutes();
+		    this.dueAt = complaint.getDueAt();
+		    this.escalated = complaint.isEscalated();
+		    this.assignee = complaint.getAssignee();
+		    this.createdAt = complaint.getCreatedAt();
+		    this.updatedAt = complaint.getUpdatedAt();
+		}
+
 
 }
